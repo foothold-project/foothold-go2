@@ -179,8 +179,8 @@ PY
 
 ## 산출물
 
-- [최종 발표 (12/10)](https://foothold-project.vercel.app/deliverable-final-presentation.html) · [최종 보고서](https://foothold-project.vercel.app/deliverable-final-report.html)
-- [MVP 종합보고서 (rsl_rl 기준)](https://foothold-project.vercel.app/deliverable-mvp-submission.html) · [MVP 발표 덱](https://foothold-project.vercel.app/deliverable-mvp-presentation.html)
+- 최종 발표 (12/10): [발표 덱 html](https://foothold-project.vercel.app/assets/final-deck-1210/deck.html) · [안내 쪽](https://foothold-project.vercel.app/deliverable-final-presentation.html) · [최종 보고서](https://foothold-project.vercel.app/deliverable-final-report.html)
+- MVP 종합보고서 (rsl_rl 기준): [PDF](https://foothold-project.vercel.app/assets/deliverables/mvp-submission.pdf) · [html](https://foothold-project.vercel.app/assets/deliverables/mvp-submission-presented.html) · [MVP 발표 덱](https://foothold-project.vercel.app/assets/mvp-deck/index.html)
 - [전체 산출물 목록](https://foothold-project.vercel.app/deliverables.html)
 
 ## 감사
