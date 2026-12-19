@@ -39,7 +39,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 | 과정 | 인공지능사관학교 7 기 실증 02 팀 FOOTHOLD. 2026-12-10 최종 발표에서 정보통신산업진흥원장상 (우수상) |
 | 기간 | 2026-08-07 저장소 시작 · 08-20 착수 · 09-30 MVP 중간 발표 · 12-01 산출물 제출 · 12-10 최종 발표 |
 | 팀장 | 오흥재. 과제 범위를 정했고 (08-19 팀 합의), 학습 계보와 정책 정본을 골랐습니다 ([계보 8](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md) 「팀장 채택」) |
-| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 EX-41 부터 RTX 5080 두 대에서 3,072 환경씩 (6,144) |
+| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 RTX 5080 두 대에서 3,072 환경씩 (6,144). AME-2 는 Runpod RTX 4090 에서 4,096 환경 |
 | 실기 | Unitree Go2 X · Jetson Orin NX · 깊이 카메라 D435i |
 
 ## 결과
@@ -57,18 +57,18 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 <p align="center"><sub>START. 깊이 영상에서 높이 지도를 복원하고, 몸 감각 이력과 함께 추정기에 넣어 관절 목표를 냅니다. 정답 지도는 학습 때만 씁니다.</sub></p>
 
 <p align="center">
-  <img src="docs/media/ame2-structure.jpg" width="760" alt="AME-2 구조. 높이 지도 29 × 13 에서 시선 창 12 × 10 을 attention 으로 골라 보고, 몸 상태 128 · 전역 요약 64 · attention 96 을 묶어 관절 목표 12 를 낸다. 두 발 로봇 논문 구조를 네 발 Go2 로 옮겼다">
+  <img src="docs/media/ame2-structure.jpg" width="760" alt="AME-2 구조. 높이 지도 29 × 13 에서 시선 창 12 × 10 을 attention 으로 골라 보고, 몸 상태 128 · 전역 요약 64 · attention 96 을 묶어 관절 목표 12 를 낸다">
 </p>
-<p align="center"><sub>AME-2. 높이 지도 가운데 볼 곳을 attention 으로 고릅니다. 두 발 로봇 논문의 구조를 네 발 Go2 에 맞게 다시 풀었습니다.</sub></p>
+<p align="center"><sub>AME-2. 높이 지도 가운데 볼 곳을 attention 으로 고릅니다. 명령은 속도가 아니라 목표 지점 [x, y, sin, cos] 입니다.</sub></p>
 
-두 논문을 고른 까닭은 [9/29 방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에 있습니다. MVP 정책은 몸 감각만 보고 걸어서 디딜 곳을 고를 수 없었습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 명령대로 걷는 쪽은 START, 지형을 보고 넘는 쪽은 AME-2 로 나눠 맡겼습니다.
+9 월 말 [방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에서 AME-2 · MARG · START 셋을 견줬습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표 지점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 10/18 팀장은 섞어 쓰던 모듈 조합을 멈추고 논문에 충실하게 다시 설계하기로 했고, 본선을 START (보행) 와 HiPAN (항법) 으로 정했습니다. AME-2 는 논문 학습 예산이 RTX 4090 60 · 30 일이라 우리 장비로는 마감 안에 같은 반복 수를 채울 수 없어 본선에서 뺐고, 팀원 임석헌이 Runpod 에서 따로 이어 갔습니다.
 
 | | 원 논문 | FOOTHOLD |
 |---|---|---|
 | START 지형 위 명령 | 전진 | 앞뒤 · 옆 · 회전 조합 기본 명령 13 가지 |
 | START 학습 순서 | 지형 학습 | 평지에서 기본 명령을 먼저 쌓고 (EX-40 · 41), 복원 지도 (EX-42 0 단계) 를 거쳐 지형 단계 |
 | START 지도 | 깊이로 복원한 높이 지도 | 정답 지도 · 복원 지도 · 지도 끔 세 가지 모두에서 걷게 평가. 실기 ONNX 도 map_on · map_off 둘 |
-| AME-2 몸 | 두 발 로봇 | 네 발 Go2. 높이 지도 29 × 13 · 시선 창 12 × 10 |
+| AME-2 로봇 | 논문 실험은 사족 ANYmal-D · TRON1, 공개 코드의 teacher 는 이족 G1 | 공개 코드 teacher 를 Go2 로 옮김 (Kp 25 · Kd 0.5 · 50 Hz · 지도 29 × 13). 처음 v1 ~ v14 는 직접 구현했으나 12 종 험지에서 네 발 점프 걸음이 나와 공개 코드 이식으로 바꿈 |
 
 ## START 를 쌓은 순서
 
@@ -126,14 +126,14 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 ### 4. 다섯 축을 다 보고 정본을 골랐다
 
 - 문제: 지형을 배운 E2b (누적 20,650) 는 저속에서 몸이 더 흔들렸습니다.
-- 판단: E2b 를 부모로 250 회 더 배운 Gamp3s2 m250 과 비교 후보 s4 를 같은 장치 · 시드 짝으로 비교했습니다. 저속 흔들림 · 빠른 걸음 · 지형 · 밀기 · 명령 전환 다섯 축입니다.
+- 판단: E2b 를 부모로 AMP 걸음 꼴 보상 (weight 0.4) 을 더해 250 회 배운 Gamp3s2 m250 과 비교 후보 s4 를 같은 장치 · 시드 짝으로 비교했습니다. 저속 흔들림 · 빠른 걸음 · 지형 · 밀기 · 명령 전환 다섯 축입니다.
 - 결과: 저속 몸 굴림 각속도 rms 가 0.312 에서 0.249 로 줄었고, 지형 일곱 칸 중 다섯 칸에서 s4 보다 높았습니다. 상자 L3 은 나빠졌습니다 (GT 238 → 175 / 256). 팀장이 11/29 이 판을 정본 m20500 으로 채택했습니다.
 - 의미: 정본은 모든 목표를 통과했다는 뜻이 아니라 다음 보완의 기준 저장본이라는 뜻입니다. 진 칸도 문서에 함께 남겼습니다. 근거: [계보 8](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md)
 
-### 5. AME-2 를 네 발로 다시 풀고 Jetson 까지
+### 5. AME-2 를 공개 코드로 다시 세우고 Jetson 까지
 
-- 문제: AME-2 는 두 발 로봇 논문이라 Go2 와 몸이 다릅니다. 10 월 초에는 평지 teacher 만 있었고 mapper · student · 깊이 입력은 학습 전이었습니다.
-- 판단: 공개 코드의 teacher 를 Go2 로 옮겨 12 종 험지에서 학습하고, student 가 센서로 추정한 지도로 teacher 를 따라 배우게 나눴습니다.
+- 문제: 9/24 ~ 10/7 직접 구현한 v1 ~ v14 는 12 종 험지를 처음부터 배우게 하자 네 발로 뛰는 걸음이 나왔고, 평지로 물러나 목표 도달 85.10 % 까지 갔습니다. mapper · student · 깊이 입력은 아직 없었습니다.
+- 판단: 저자 공개 코드 (ame2_minimal) 의 이족 G1 teacher 를 Go2 로 옮겨 12 종 험지에서 다시 학습하고, student 가 센서로 추정한 지도로 teacher 를 따라 배우게 나눴습니다.
 - 결과: teacher m30001 이 12 지형 × 10 단계에서 목표 도달 90.00 % 를 냈습니다. 12/03 AME-2 를 품은 C++ 실행기와 깊이 · 지도 다리를 Jetson 에 설치했고, onnxruntime 1.18.1 과 1.23.2 의 출력 차이는 action 2.6e-6 이하였습니다. 다리는 지도를 초당 약 15 장 보냈습니다. 몸에 명령을 보내 걷는 시험 (순정 → START → AME-2 전환, 한 걸음, STOP) 은 하지 못했습니다.
 - 의미: 실기 보행은 START 로만 검증했습니다. 근거: [AME-2 경과 보고](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261007-ame2-go2-v1-v6.md)
 
