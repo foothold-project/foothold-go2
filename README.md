@@ -1,11 +1,3 @@
-<!--
-분류: 공개 README (foothold-go2 · 조직 얼굴 저장소)
-작성: Claude 작업자 (오흥재 지시, task_5ca367ec6f20 · task_2a89e5ff1c6e) · 2026-12-19 21:4x (팀장 21:36 검토 반영 3 판)
-근거: 최종 발표 덱 (12/10) 쪽과 노트 · foothold-lab 계보 0 · 1 · 4 · 5 · 7 · 8 문서와 9/29 방향 문서 · git-cleanup-1219 FACTS-app (app-lx 12/19) · 계보 6 · v2 종합보고서 (09/28) · ckpt-check-0423 (12/08) · LAB-ANSWER-1815 (12/05) · release/policies 조건표 · 팀장 실기 관찰 (12/19 전달)
-요지: Isaac Lab 에서 학습한 보행 정책 (START m20500 · AME-2 m30001) 을 ONNX 계약으로 묶어 실기 Go2 X 의 Jetson 에 올린 과정과 판단, 그리고 못 한 것
-상태: 3 판 · PR #18 (팀장 21:36 2 차 검토 · 21:47 Release 반영)
--->
-
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/foothold-project/foothold-brand/main/assets/logo/v1/foothold-lockup-primary-dark.svg">
