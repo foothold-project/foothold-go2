@@ -3,7 +3,7 @@
 작성: Claude 작업자 (오흥재 지시, task_5ca367ec6f20 · task_2a89e5ff1c6e) · 2026-12-19 21:4x (팀장 21:36 검토 반영 3 판)
 근거: 최종 발표 덱 (12/10) 쪽과 노트 · foothold-lab 계보 0 · 1 · 4 · 5 · 7 · 8 문서와 9/29 방향 문서 · git-cleanup-1219 FACTS-app (app-lx 12/19) · 계보 6 · v2 종합보고서 (09/28) · ckpt-check-0423 (12/08) · LAB-ANSWER-1815 (12/05) · release/policies 조건표 · 팀장 실기 관찰 (12/19 전달)
 요지: Isaac Lab 에서 학습한 보행 정책 (START m20500 · AME-2 m30001) 을 ONNX 계약으로 묶어 실기 Go2 X 의 Jetson 에 올린 과정과 판단, 그리고 못 한 것
-상태: 3 판 · PR #18 (팀장 21:36 2 차 검토 반영)
+상태: 3 판 · PR #18 (팀장 21:36 2 차 검토 · 21:47 Release 반영)
 -->
 
 <p align="center">
@@ -47,7 +47,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 | 정책 | 정본 | 시뮬 성적 | 실기 |
 |---|---|---|---|
 | START · 명령대로 걷기 | m20500 (원본 이름 Gamp3s2 m250 raw · 누적 20,900 회) | 기본 명령 13 가지 × 지도 셋에서 64 대 중 가장 나쁜 경우에도 63 대가 끝까지 섬 | Go2 X 에서 보행 검증 |
-| AME-2 · 지형을 보고 넘기 | m30001 (teacher · 누적 30,001 회) | 12 가지 지형 × 10 단계, 48,000 에피소드에서 목표 도달 90.00 % | student · mapper 까지 ONNX 로 만들어 Jetson 에 올렸고, 깊이 처리가 CPU 코어를 따로 받아 Jetson 에서 돌았습니다 (12/03). START 에서 AME-2 로 넘어가는 연결과 실기 보행 검증은 하지 못했고, 발표 전에는 이 기능을 꺼 두었습니다 |
+| AME-2 · 지형을 보고 넘기 | m30001 (teacher · 누적 30,001 회) | 12 가지 지형 × 10 단계, 48,000 에피소드에서 목표 도달 90.00 % | teacher m30001 은 시뮬 전용입니다 (앱 서버 시뮬 로봇이 이것으로 걷습니다). Jetson 에는 이 teacher 로 증류한 student m20000 과 mapper 를 올려 깊이 처리를 돌렸습니다 (12/03). START 에서 AME-2 로 넘어가는 연결과 실기 보행 검증은 하지 못했습니다. 12/09 시연에서는 AME-2 다리가 Jetson 코어 60 % 를 늘 먹어 다른 보행이 무거워져 AME-2 를 껐습니다 |
 
 ## 두 정책의 구조
 
@@ -134,7 +134,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 - 문제: 9/24 ~ 10/7 직접 구현한 v1 ~ v14 는 12 종 험지를 처음부터 배우게 하자 네 발로 뛰는 걸음이 나왔고, 평지로 물러나 목표 도달 85.10 % 까지 갔습니다. mapper · student · 깊이 입력은 아직 없었습니다.
 - 판단: 저자 공개 코드 (ame2_minimal) 의 이족 G1 teacher 를 Go2 로 옮겨 12 종 험지에서 다시 학습하고, student 가 센서로 추정한 지도로 teacher 를 따라 배우게 나눴습니다.
-- 결과: teacher m30001 이 12 지형 × 10 단계에서 목표 도달 90.00 % 를 냈습니다. 12/03 AME-2 를 품은 C++ 실행기와 깊이 · 지도 다리를 Jetson 에 설치했고, onnxruntime 1.18.1 과 1.23.2 의 출력 차이는 action 2.6e-6 이하였습니다. 다리는 지도를 초당 약 15 장 보냈습니다. 몸에 명령을 보내 걷는 시험 (순정 → START → AME-2 전환, 한 걸음, STOP) 은 하지 못했습니다.
+- 결과: teacher m30001 이 12 지형 × 10 단계에서 목표 도달 90.00 % 를 냈습니다. teacher 는 선속도와 정답 지도를 입력으로 받아 시뮬 전용이고, 이 teacher 로 증류한 student m20000 과 mapper 를 12/03 AME-2 를 품은 C++ 실행기, 깊이 · 지도 다리와 함께 Jetson 에 설치했습니다. 실행기 (ame2_ort.cpp) 에 고정한 sha 와 같은 파일이고, onnxruntime 1.18.1 과 1.23.2 의 출력 차이는 action 2.6e-6 이하였습니다. 다리는 지도를 초당 약 15 장 보냈습니다. mapper 의 PyTorch 대 ONNX 출력 확인은 계단에서 높이 차이 0.167 mm 로 기준 0.1 mm 를 넘었습니다. 몸에 명령을 보내 걷는 시험 (순정 → START → AME-2 전환, 한 걸음, STOP) 은 하지 못했습니다.
 - 의미: 실기 보행은 START 로만 검증했습니다. 근거: [AME-2 경과 보고](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261007-ame2-go2-v1-v6.md)
 
 ### 6. 실기 떨림은 정책이 아니라 실행 쪽에서 잡았다
@@ -155,14 +155,14 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 | 못 한 것 | 실패에서 얻은 것 | 다음 |
 |---|---|---|
-| AME-2 를 실기에서 걷게 하지 못했다. student · mapper 를 Jetson 에 올려 깊이 처리까지 돌렸지만, START 에서 AME-2 로 넘기는 연결과 실기 보행 검증이 남았다 | teacher 와 student 를 나눈 구조는 시뮬에서 90.00 % 까지 확인했고, Jetson 에서 깊이 처리가 CPU 코어를 따로 받아 함께 돌 수 있음을 봤다 | 모드 관리자에서 START → AME-2 전환을 잇고 매달기 시험부터 실기 검증 |
+| AME-2 를 실기에서 걷게 하지 못했다. student m20000 · mapper 를 Jetson 에 올려 깊이 처리까지 돌렸지만, START 에서 AME-2 로 넘기는 연결과 실기 보행 검증이 남았고, mapper 출력 확인도 기준을 넘었다 (0.167 mm 대 0.1 mm). 다리가 코어 60 % 를 먹어 12/09 시연에서는 껐다 | teacher 와 student 를 나눈 구조는 시뮬에서 90.00 % 까지 확인했고, Jetson 에서 깊이 처리를 돌려 보니 코어 몫이 START 보행과 부딪힌다는 것을 봤다 | 모드 관리자에서 START → AME-2 전환을 잇고 매달기 시험부터 실기 검증 |
 | 저속 걸음 보완을 끝내지 못했다. m20500 은 앞 저장본 m15500 보다 저속에서 아직 더 흔들리고, 느린 옆걸음 +0.1 의 추종 비는 0.460 (PRED · 잡음 켬) 이다 | 지형 학습이 저속 걸음을 흔든다는 것을 다섯 축 평가로 판마다 볼 수 있었다 | 저속 명령 구간을 지형 학습과 함께 지키는 단계를 따로 둔다 |
 | 상자 L3 에서 정본이 앞 판보다 나빠졌다 (GT 238 → 175 / 256). 12/04 지형을 더 넣은 두 갈래 (2,000 회) 도 구멍 칸에서 정본보다 나빠 채택하지 않았다 | 지형을 넓히면 이미 되던 칸이 무너질 수 있어 정본과 같은 칸으로 비교해야 했다 | 지형을 넓힐 때 정본 칸 성적을 관문으로 건다 |
 | 실기 계단 내리기에서 m20500 이 m15500 보다 무겁게, 두 뒷다리를 동시에 끌듯 내려온다 (팀장 실기 관찰) | 시뮬 성적이 나아진 판이 실기의 특정 동작에서는 나빠질 수 있다 | 계단 내리기 자세를 시뮬 평가 항목에 넣는다 |
 
 ## 정책 묶음 형식
 
-`release/policies/<이름>/` 한 폴더가 정책 하나입니다.
+저장소 안 `release/policies/<이름>/` 한 폴더가 정책 하나입니다 (Release 정본 파일과 같은 형식).
 
 | 파일 | 무엇 |
 |---|---|
@@ -175,9 +175,16 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 ## 정책 받기
 
-정본 묶음 (START m20500 의 `.pt` 와 ONNX, AME-2 ONNX) 은 이 저장소의 [Releases](https://github.com/foothold-project/foothold-go2/releases) 에 올립니다. 올라가면 이 자리에 링크를 겁니다.
+정본 파일은 Release [policies-1210](https://github.com/foothold-project/foothold-go2/releases/tag/policies-1210) 에 있습니다. 받은 뒤 `sha256sum -c SHA256SUMS.txt` 로 확인합니다.
 
-저장소 안 `release/policies/` 에 든 것은 11/19 에 묶은 앞 저장본 (`start-m15500` · `ame2-m27001`) 입니다. 형식은 위와 같고, 아래 재현 명령은 이 묶음으로 돌아갑니다. 실기에 올린 정본과는 다른 판입니다.
+| 정책 | 파일 | 쓰는 곳 |
+|---|---|---|
+| START 정본 m20500 (Gamp3s2 m250 raw) | `start-F-Gamp3s2-m250_map_on.onnx` · `start-F-Gamp3s2-m250_map_off.onnx` · `start-m20500-contract.json` · `start-m20500-Gamp3s2-model_250.pt` | 실기 Jetson 실행기와 앱 서버 (8830). ONNX 둘의 sha256 이 8830 서버와 Jetson 실행기 (`ort_policy.cpp`) 에 고정한 값과 같습니다 |
+| AME-2 teacher m30001 (X7C) | `ame2-m30001.onnx` · `ame2-m30001-contract.json` · `ame2-m30001-teacher-X7C-model_avg.pt` | 시뮬 전용. 앱 서버 simagent 에 고정한 sha256 과 같습니다 |
+| AME-2 student m20000 · mapper | `ame2-m20000.onnx` · `ame2-m20000_mapper.onnx` · `ame2-m20000-contract.json` · `ame2-m20000-student-model_19999.pt` · `ame2-m20000-mapper_tu_jit.pt` | 실기 Jetson 에 설치 (12/03, 실행기 `ame2_ort.cpp` 고정 sha 와 같음). 실기 보행은 검증 전 |
+| 확인용 | `SHA256SUMS.txt` | 파일 열두 개의 sha256 |
+
+저장소 안 `release/policies/` 폴더는 11/19 에 묶은 앞 저장본 (`start-m15500` · `ame2-m27001`) 입니다. 정본은 위 Release 이고, 아래 재현 명령은 형식을 보여 주려고 이 옛 묶음으로 돌립니다.
 
 ## 재현
 
