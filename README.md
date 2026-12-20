@@ -229,7 +229,7 @@ PY
 | [foothold-app](https://github.com/foothold-project/foothold-app) | 관제 웹 · 관제 서버 · Jetson 에이전트 |
 | [foothold-site](https://github.com/foothold-project/foothold-site) | 공개 연구 기록 사이트 |
 
-- 최종 발표 (12/10): [발표 덱 html](https://foothold-project.vercel.app/assets/final-deck-1210/deck.html) · [최종 보고서](https://foothold-project.vercel.app/deliverable-final-report.html)
+- 최종 발표 (12/10): [발표 덱 html](https://foothold-project.vercel.app/assets/final-deck-1210/deck.html) · [최종 보고서 (강화학습 실험 종합 보고서 PDF)](https://foothold-project.vercel.app/assets/deliverables/final-07-rl-experiment-report.pdf)
 - MVP 종합보고서 (rsl_rl 기준): [PDF](https://foothold-project.vercel.app/assets/deliverables/mvp-submission.pdf) · [MVP 발표 덱](https://foothold-project.vercel.app/assets/mvp-deck/index.html)
 
 ## 감사
