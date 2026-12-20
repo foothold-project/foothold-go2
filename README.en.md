@@ -39,10 +39,10 @@ A person gives the Go2 three commands: forward/backward speed, sideways speed an
 
 | Name | Position | Work |
 |---|---|---|
-| 오흥재 (lead) | Physical AI Robotics Lead | Team lead · START locomotion training · real Go2 X integration |
-| 임석헌 | Robot Learning Engineer | AME-2 quadruped port · rough-terrain policy training |
-| 오현민 | Robot Operations Engineer | Robot control, connectivity, and the app/simulation integration |
-| 이민우 | Autonomous Navigation Engineer | LiDAR-based autonomous navigation (Point-LIO · SLAM · Nav2 · A*) |
+| Oh Heungjae (오흥재), lead | Physical AI Robotics Lead | Team lead · START locomotion training · real Go2 X integration |
+| Lim Seokheon (임석헌) | Robot Learning Engineer | AME-2 quadruped port · rough-terrain policy training |
+| Oh Hyeonmin (오현민) | Robot Operations Engineer | Robot control, connectivity, and the app/simulation integration |
+| Lee Minwoo (이민우) | Autonomous Navigation Engineer | LiDAR-based autonomous navigation (Point-LIO · SLAM · Nav2 · A*) |
 
 Team structure and roles are in the [team document](https://github.com/foothold-project/foothold-lab/blob/main/deliverables/final/team-roles.md) (Korean).
 
@@ -65,7 +65,7 @@ Team structure and roles are in the [team document](https://github.com/foothold-
 </p>
 <p align="center"><sub>AME-2. Attention chooses where to look in the height map. The command is a goal point [x, y, sin, cos], not a velocity.</sub></p>
 
-In late September our [direction document](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) compared AME-2, MARG and START. START reconstructs the terrain from depth and proprioception history to step on sparse footholds. AME-2 bundles goal-point traversal of rough terrain, an attention terrain encoding and teacher/student training. On 10/18 we stopped mixing modules from different papers, decided to redesign faithfully to each paper, and made START (locomotion) and HiPAN (navigation) the main line. AME-2's paper training cost was about 60 RTX 4090-days for ANYmal-D and 30 for TRON1, so our hardware could not reach the same iteration count before the deadline. We took it off the main line and 임석헌 continued it separately on Runpod.
+In late September our [direction document](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) compared AME-2, MARG and START. START reconstructs the terrain from depth and proprioception history to step on sparse footholds. AME-2 bundles goal-point traversal of rough terrain, an attention terrain encoding and teacher/student training. On 10/18 we stopped mixing modules from different papers, decided to redesign faithfully to each paper, and made START (locomotion) and HiPAN (navigation) the main line. AME-2's paper training cost was about 60 RTX 4090-days for ANYmal-D and 30 for TRON1, so our hardware could not reach the same iteration count before the deadline. We took it off the main line and Lim Seokheon continued it separately on Runpod.
 
 | | Paper | FOOTHOLD |
 |---|---|---|
@@ -133,6 +133,11 @@ Each decision is written as problem, judgment, result and meaning, with the supp
 - Judgment: With E2b as the parent we added an AMP gait-style reward (weight 0.4) and trained 250 iterations to get Gamp3s2 m250, then compared it against candidate s4 on the same hardware with paired seeds. Five axes: low-speed sway, fast walking, terrain, pushes and command switching.
 - Result: Low-speed body roll rate rms dropped from 0.312 to 0.249, and it beat s4 in five of seven terrain cells. Box L3 got worse (GT 238 → 175 / 256). On 11/29 we adopted it as the release. Its public name, after the cumulative iteration count, is START m20900.
 - Meaning: The release is the reference checkpoint for the next round of fixes, not a policy that passed every target. The cells it lost are in the document too. Source: [Lineage 8](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md)
+
+<p align="center">
+  <img src="docs/media/release-choice.en.png" width="820" alt="Why the release was chosen, and the cell it lost. Low-speed roll-rate RMS from E2b to the adopted run: slow forward 0.312 → 0.249, slow lateral 0.382 → 0.312, slow turn 0.331 → 0.291. Survival of the 3.0-step push (of 768) from s4 to the adopted run: standing 541 → 612, walking 586 → 706. Box L3 end survival (of 256) from E2b to the adopted run: GT 238 → 175, PRED 244 → 183, a loss">
+</p>
+<p align="center"><sub>The comparison run differs per panel (E2b for low speed and box, s4 for pushes). Source: Lineage 8, tables in sections 2 and 3. Figure source: docs/media/src/release_choice_fig.py</sub></p>
 
 ### 5. Rebuilding AME-2 on the public code and taking it to the Jetson
 
