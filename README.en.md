@@ -32,7 +32,7 @@ A person gives the Go2 three commands: forward/backward speed, sideways speed an
 |---|---|
 | Program | AI Academy cohort 7, demonstration team 02, FOOTHOLD. Excellence Award (President of NIPA) at the final presentation on 2026-12-10 |
 | Timeline | Repository started 2026-08-07 · work began 08-20 · MVP midterm 09-30 · deliverables submitted 12-01 · final presentation 12-10 |
-| Training | Isaac Lab v2.3.2 · rsl_rl PPO. START on two RTX 5080 cards with 3,072 envs each (6,144). AME-2 on a Runpod RTX 4090 with 4,096 envs |
+| Training | Isaac Lab v2.3.2 · rsl_rl PPO. START started on one RTX 5080 with 3,072 envs; from EX-42 E0 (11/11) it ran on two cards with 3,072 envs each (6,144). AME-2 on a Runpod RTX 4090 with 4,096 envs |
 | Robot | Unitree Go2 X · Jetson Orin NX · D435i depth camera |
 
 ## Team
@@ -65,14 +65,14 @@ Team structure and roles are in the [team document](https://github.com/foothold-
 </p>
 <p align="center"><sub>AME-2. Attention chooses where to look in the height map. The command is a goal point [x, y, sin, cos], not a velocity.</sub></p>
 
-In late September our [direction document](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) compared AME-2, MARG and START. START reconstructs the terrain from depth and proprioception history to step on sparse footholds. AME-2 bundles goal-point traversal of rough terrain, an attention terrain encoding and teacher/student training. On 10/18 we stopped mixing modules from different papers, decided to redesign faithfully to each paper, and made START (locomotion) and HiPAN (navigation) the main line. AME-2's paper budget was 60 RTX 4090s for 30 days, so our hardware could not reach the same iteration count before the deadline. We took it off the main line and 임석헌 continued it separately on Runpod.
+In late September our [direction document](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) compared AME-2, MARG and START. START reconstructs the terrain from depth and proprioception history to step on sparse footholds. AME-2 bundles goal-point traversal of rough terrain, an attention terrain encoding and teacher/student training. On 10/18 we stopped mixing modules from different papers, decided to redesign faithfully to each paper, and made START (locomotion) and HiPAN (navigation) the main line. AME-2's paper training cost was about 60 RTX 4090-days for ANYmal-D and 30 for TRON1, so our hardware could not reach the same iteration count before the deadline. We took it off the main line and 임석헌 continued it separately on Runpod.
 
 | | Paper | FOOTHOLD |
 |---|---|---|
 | START commands on terrain | Forward | 13 base commands combining forward/backward, sideways and turn |
 | START training order | Terrain training | Base commands on flat ground first (EX-40 · 41), then the reconstructed map (EX-42 stage 0), then terrain stages |
 | START map | Height map reconstructed from depth | Evaluated walking with the ground-truth map, the reconstructed map and the map off. Two ONNX files on the robot as well: map_on and map_off |
-| AME-2 robot | Paper experiments on quadruped ANYmal-D and TRON1; the teacher in the public code is the biped G1 | Ported the public-code teacher to the Go2 (Kp 25 · Kd 0.5 · 50 Hz · 29 × 13 map). Our own v1 to v14 implementation hopped on all four legs on the 12 rough terrains, so we switched to porting the public code |
+| AME-2 robot | Paper experiments on the quadruped ANYmal-D and the biped LimX TRON1; the teacher in the public code is the humanoid (biped) G1 | Ported the public-code teacher to the Go2 (Kp 25 · Kd 0.5 · 50 Hz · 29 × 13 map). Our own v1 to v14 implementation hopped on all four legs on the 12 rough terrains, so we switched to porting the public code |
 
 ## The order in which START was built
 

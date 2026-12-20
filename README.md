@@ -32,7 +32,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 |---|---|
 | 과정 | 인공지능사관학교 7 기 실증 02 팀 FOOTHOLD. 2026-12-10 최종 발표에서 정보통신산업진흥원장상 (우수상) |
 | 기간 | 2026-08-07 저장소 시작 · 08-20 착수 · 09-30 MVP 중간 발표 · 12-01 산출물 제출 · 12-10 최종 발표 |
-| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 RTX 5080 두 대에서 3,072 환경씩 (6,144). AME-2 는 Runpod RTX 4090 에서 4,096 환경 |
+| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 RTX 5080 한 대 3,072 환경으로 시작해 EX-42 E0 (11/11) 부터 두 대를 묶어 3,072 환경씩 (6,144). AME-2 는 Runpod RTX 4090 에서 4,096 환경 |
 | 실기 | Unitree Go2 X · Jetson Orin NX · 깊이 카메라 D435i |
 
 ## 팀
@@ -65,14 +65,14 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 </p>
 <p align="center"><sub>AME-2. 높이 지도 가운데 볼 곳을 attention 으로 고릅니다. 명령은 속도가 아니라 목표 지점 [x, y, sin, cos] 입니다.</sub></p>
 
-9 월 말 [방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에서 AME-2 · MARG · START 셋을 견줬습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표 지점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 10/18 섞어 쓰던 모듈 조합을 멈추고 논문에 충실하게 다시 설계하기로 했고, 본선을 START (보행) 와 HiPAN (항법) 으로 정했습니다. AME-2 는 논문 학습 예산이 RTX 4090 60 · 30 일이라 우리 장비로는 마감 안에 같은 반복 수를 채울 수 없어 본선에서 뺐고, 팀원 임석헌이 Runpod 에서 따로 이어 갔습니다.
+9 월 말 [방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에서 AME-2 · MARG · START 셋을 견줬습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표 지점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 10/18 섞어 쓰던 모듈 조합을 멈추고 논문에 충실하게 다시 설계하기로 했고, 본선을 START (보행) 와 HiPAN (항법) 으로 정했습니다. AME-2 는 논문 학습 예산이 RTX 4090 기준 ANYmal-D 약 60 GPU 일 · TRON1 약 30 GPU 일이라 우리 장비로는 마감 안에 같은 반복 수를 채울 수 없어 본선에서 뺐고, 팀원 임석헌이 Runpod 에서 따로 이어 갔습니다.
 
 | | 원 논문 | FOOTHOLD |
 |---|---|---|
 | START 지형 위 명령 | 전진 | 앞뒤 · 옆 · 회전 조합 기본 명령 13 가지 |
 | START 학습 순서 | 지형 학습 | 평지에서 기본 명령을 먼저 쌓고 (EX-40 · 41), 복원 지도 (EX-42 0 단계) 를 거쳐 지형 단계 |
 | START 지도 | 깊이로 복원한 높이 지도 | 정답 지도 · 복원 지도 · 지도 끔 세 가지 모두에서 걷게 평가. 실기 ONNX 도 map_on · map_off 둘 |
-| AME-2 로봇 | 논문 실험은 사족 ANYmal-D · TRON1, 공개 코드의 teacher 는 이족 G1 | 공개 코드 teacher 를 Go2 로 옮김 (Kp 25 · Kd 0.5 · 50 Hz · 지도 29 × 13). 처음 v1 ~ v14 는 직접 구현했으나 12 종 험지에서 네 발 점프 걸음이 나와 공개 코드 이식으로 바꿈 |
+| AME-2 로봇 | 논문 실험은 사족 ANYmal-D 와 이족 LimX TRON1, 공개 코드의 teacher 는 이족 (휴머노이드) G1 | 공개 코드 teacher 를 Go2 로 옮김 (Kp 25 · Kd 0.5 · 50 Hz · 지도 29 × 13). 처음 v1 ~ v14 는 직접 구현했으나 12 종 험지에서 네 발 점프 걸음이 나와 공개 코드 이식으로 바꿈 |
 
 ## START 를 쌓은 순서
 
