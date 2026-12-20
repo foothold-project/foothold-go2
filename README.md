@@ -9,6 +9,8 @@
 
 <p align="center">Reinforcement-learned terrain locomotion on a real Unitree Go2 X, from Isaac Lab training to an ONNX policy contract on the onboard Jetson.</p>
 
+<p align="center"><b>한국어</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <a href="https://app.foothold-project.dev"><img src="https://img.shields.io/badge/live%20app-app.foothold--project.dev-0e7a6e" alt="Live app"></a>
   <a href="https://foothold-project.vercel.app"><img src="https://img.shields.io/badge/research%20log-foothold--project.vercel.app-161c26" alt="Research log"></a>
@@ -30,7 +32,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 |---|---|
 | 과정 | 인공지능사관학교 7 기 실증 02 팀 FOOTHOLD. 2026-12-10 최종 발표에서 정보통신산업진흥원장상 (우수상) |
 | 기간 | 2026-08-07 저장소 시작 · 08-20 착수 · 09-30 MVP 중간 발표 · 12-01 산출물 제출 · 12-10 최종 발표 |
-| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 RTX 5080 두 대에서 3,072 환경씩 (6,144). AME-2 는 Runpod RTX 4090 에서 4,096 환경 |
+| 학습 | Isaac Lab v2.3.2 · rsl_rl PPO. START 는 RTX 5080 한 대 3,072 환경으로 시작해 EX-42 E0 (11/11) 부터 두 대를 묶어 3,072 환경씩 (6,144). AME-2 는 Runpod RTX 4090 에서 4,096 환경 |
 | 실기 | Unitree Go2 X · Jetson Orin NX · 깊이 카메라 D435i |
 
 ## 팀
@@ -63,14 +65,14 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 </p>
 <p align="center"><sub>AME-2. 높이 지도 가운데 볼 곳을 attention 으로 고릅니다. 명령은 속도가 아니라 목표 지점 [x, y, sin, cos] 입니다.</sub></p>
 
-9 월 말 [방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에서 AME-2 · MARG · START 셋을 견줬습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표 지점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 10/18 섞어 쓰던 모듈 조합을 멈추고 논문에 충실하게 다시 설계하기로 했고, 본선을 START (보행) 와 HiPAN (항법) 으로 정했습니다. AME-2 는 논문 학습 예산이 RTX 4090 60 · 30 일이라 우리 장비로는 마감 안에 같은 반복 수를 채울 수 없어 본선에서 뺐고, 팀원 임석헌이 Runpod 에서 따로 이어 갔습니다.
+9 월 말 [방향 문서](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20260929-locomotion-direction.md) 에서 AME-2 · MARG · START 셋을 견줬습니다. START 는 깊이와 몸 감각 이력으로 지형을 복원해 듬성한 발판을 딛는 구조였고, AME-2 는 목표 지점을 향해 험지를 넘는 과제와 attention 지형 표현, teacher · student 학습을 묶은 구조였습니다. 10/18 섞어 쓰던 모듈 조합을 멈추고 논문에 충실하게 다시 설계하기로 했고, 본선을 START (보행) 와 HiPAN (항법) 으로 정했습니다. AME-2 는 논문 학습 예산이 RTX 4090 기준 ANYmal-D 약 60 GPU 일 · TRON1 약 30 GPU 일이라 우리 장비로는 마감 안에 같은 반복 수를 채울 수 없어 본선에서 뺐고, 팀원 임석헌이 Runpod 에서 따로 이어 갔습니다.
 
 | | 원 논문 | FOOTHOLD |
 |---|---|---|
 | START 지형 위 명령 | 전진 | 앞뒤 · 옆 · 회전 조합 기본 명령 13 가지 |
 | START 학습 순서 | 지형 학습 | 평지에서 기본 명령을 먼저 쌓고 (EX-40 · 41), 복원 지도 (EX-42 0 단계) 를 거쳐 지형 단계 |
 | START 지도 | 깊이로 복원한 높이 지도 | 정답 지도 · 복원 지도 · 지도 끔 세 가지 모두에서 걷게 평가. 실기 ONNX 도 map_on · map_off 둘 |
-| AME-2 로봇 | 논문 실험은 사족 ANYmal-D · TRON1, 공개 코드의 teacher 는 이족 G1 | 공개 코드 teacher 를 Go2 로 옮김 (Kp 25 · Kd 0.5 · 50 Hz · 지도 29 × 13). 처음 v1 ~ v14 는 직접 구현했으나 12 종 험지에서 네 발 점프 걸음이 나와 공개 코드 이식으로 바꿈 |
+| AME-2 로봇 | 논문 실험은 사족 ANYmal-D 와 이족 LimX TRON1, 공개 코드의 teacher 는 이족 (휴머노이드) G1 | 공개 코드 teacher 를 Go2 로 옮김 (Kp 25 · Kd 0.5 · 50 Hz · 지도 29 × 13). 처음 v1 ~ v14 는 직접 구현했으나 12 종 험지에서 네 발 점프 걸음이 나와 공개 코드 이식으로 바꿈 |
 
 ## START 를 쌓은 순서
 
@@ -131,6 +133,11 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 - 판단: E2b 를 부모로 AMP 걸음 꼴 보상 (weight 0.4) 을 더해 250 회 배운 Gamp3s2 m250 과 비교 후보 s4 를 같은 장치 · 시드 짝으로 비교했습니다. 저속 흔들림 · 빠른 걸음 · 지형 · 밀기 · 명령 전환 다섯 축입니다.
 - 결과: 저속 몸 굴림 각속도 rms 가 0.312 에서 0.249 로 줄었고, 지형 일곱 칸 중 다섯 칸에서 s4 보다 높았습니다. 상자 L3 은 나빠졌습니다 (GT 238 → 175 / 256). 11/29 이 판을 정본으로 채택했습니다. 공개 이름은 누적 학습 횟수를 따른 START m20900 입니다.
 - 의미: 정본은 모든 목표를 통과했다는 뜻이 아니라 다음 보완의 기준 저장본이라는 뜻입니다. 진 칸도 문서에 함께 남겼습니다. 근거: [계보 8](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md)
+
+<p align="center">
+  <img src="docs/media/release-choice.png" width="820" alt="정본을 고른 근거와 진 칸. 저속 몸 굴림 각속도 rms 는 E2b 에서 채택 판으로 느린 전진 0.312 → 0.249, 느린 옆 0.382 → 0.312, 느린 회전 0.331 → 0.291 로 줄었다. 밀기 3.0 단 생존 (768 중) 은 s4 에서 채택 판으로 서 있기 541 → 612, 걷기 586 → 706. 상자 L3 끝까지 생존 (256 중) 은 E2b 에서 채택 판으로 GT 238 → 175, PRED 244 → 183 으로 졌다">
+</p>
+<p align="center"><sub>칸마다 비교 판이 다릅니다 (저속 · 상자는 E2b, 밀기는 s4). 출처: 계보 8 의 2 절 · 3 절 표. 그림 원본: docs/media/src/release_choice_fig.py</sub></p>
 
 ### 5. AME-2 를 공개 코드로 다시 세우고 Jetson 까지
 
