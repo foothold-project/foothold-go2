@@ -48,7 +48,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 | 정책 | 정본 | 시뮬 성적 | 실기 |
 |---|---|---|---|
-| START · 명령대로 걷기 | m20500 (원본 이름 Gamp3s2 m250 raw · 누적 20,900 회) | 기본 명령 13 가지 × 지도 셋에서 64 대 중 가장 나쁜 경우에도 63 대가 끝까지 섬 | Go2 X 에서 보행 검증 |
+| START · 명령대로 걷기 | START m20900 (원본 실행 이름 Gamp3s2 m250 raw · 누적 PPO 학습 20,900 회) | 기본 명령 13 가지 × 지도 셋에서 64 대 중 가장 나쁜 경우에도 63 대가 끝까지 섬 | Go2 X 에서 보행 검증 |
 | AME-2 · 지형을 보고 넘기 | m30001 (teacher · 누적 30,001 회) | 12 가지 지형 × 10 단계, 48,000 에피소드에서 목표 도달 90.00 % | teacher m30001 은 시뮬 전용입니다 (앱 서버 시뮬 로봇이 이것으로 걷습니다). Jetson 에는 이 teacher 로 증류한 student m20000 과 mapper 를 올려 깊이 처리를 돌렸습니다 (12/03). START 에서 AME-2 로 넘어가는 연결과 실기 보행 검증은 하지 못했습니다. 12/09 시연에서는 AME-2 다리가 Jetson 코어 60 % 를 늘 먹어 다른 보행이 무거워져 AME-2 를 껐습니다 |
 
 ## 두 정책의 구조
@@ -75,7 +75,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 ## START 를 쌓은 순서
 
 <p align="center">
-  <img src="docs/media/curriculum.png" width="820" alt="START 커리큘럼 단계 그림. EX-40 (m0 ~ 6000), EX-41 (~ 12000, 정본 m12000), EX-42 0 단계 복원 지도 (~ 13000), E0 · E1 · E1F 느린 걸음 (~ 15500, 정본 3), E2 지형 (~ 20,650, E2b), Gamp3s2 흔들림 보완 (~ 20,900, 정본 m20500)">
+  <img src="docs/media/curriculum.png" width="820" alt="START 커리큘럼 단계 그림. EX-40 (m0 ~ 6000), EX-41 (~ 12000, 정본 m12000), EX-42 0 단계 복원 지도 (~ 13000), E0 · E1 · E1F 느린 걸음 (~ 15500, 정본 3), E2 지형 (~ 20,650, E2b), Gamp3s2 흔들림 보완 (~ 20,900, 정본 m20900)">
 </p>
 
 단계마다 막힌 곳과 바꾼 조건은 lab 의 계보 문서에 실측과 함께 있습니다: [계보 0 왜 EX-40](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261108-lineage-0-why-ex40.md) · [계보 1 EX-40](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261108-lineage-1-ex40.md) · [EX-41 정본 m12000](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261107-ex41-canon-m12000.md) · [계보 4 0 단계](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261108-lineage-4-ex42-stage0.md) · [계보 5 느린 걸음](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261119-lineage-5-ex42-m12000-to-m15500.md) · [계보 7 지형](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261119-lineage-7-ex42-terrain-1119.md) · [계보 8 정본 채택](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md).
@@ -129,7 +129,7 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 - 문제: 지형을 배운 E2b (누적 20,650) 는 저속에서 몸이 더 흔들렸습니다.
 - 판단: E2b 를 부모로 AMP 걸음 꼴 보상 (weight 0.4) 을 더해 250 회 배운 Gamp3s2 m250 과 비교 후보 s4 를 같은 장치 · 시드 짝으로 비교했습니다. 저속 흔들림 · 빠른 걸음 · 지형 · 밀기 · 명령 전환 다섯 축입니다.
-- 결과: 저속 몸 굴림 각속도 rms 가 0.312 에서 0.249 로 줄었고, 지형 일곱 칸 중 다섯 칸에서 s4 보다 높았습니다. 상자 L3 은 나빠졌습니다 (GT 238 → 175 / 256). 11/29 이 판을 정본 m20500 으로 채택했습니다.
+- 결과: 저속 몸 굴림 각속도 rms 가 0.312 에서 0.249 로 줄었고, 지형 일곱 칸 중 다섯 칸에서 s4 보다 높았습니다. 상자 L3 은 나빠졌습니다 (GT 238 → 175 / 256). 11/29 이 판을 정본으로 채택했습니다. 공개 이름은 누적 학습 횟수를 따른 START m20900 입니다.
 - 의미: 정본은 모든 목표를 통과했다는 뜻이 아니라 다음 보완의 기준 저장본이라는 뜻입니다. 진 칸도 문서에 함께 남겼습니다. 근거: [계보 8](https://github.com/foothold-project/foothold-lab/blob/main/docs/research/20261129-lineage-8-canon-gamp3s2-m250.md)
 
 ### 5. AME-2 를 공개 코드로 다시 세우고 Jetson 까지
@@ -158,9 +158,9 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 | 못 한 것 | 실패에서 얻은 것 | 다음 |
 |---|---|---|
 | AME-2 를 실기에서 걷게 하지 못했다. student m20000 · mapper 를 Jetson 에 올려 깊이 처리까지 돌렸지만, START 에서 AME-2 로 넘기는 연결과 실기 보행 검증이 남았고, mapper 출력 확인도 기준을 넘었다 (0.167 mm 대 0.1 mm). 다리가 코어 60 % 를 먹어 12/09 시연에서는 껐다 | teacher 와 student 를 나눈 구조는 시뮬에서 90.00 % 까지 확인했고, Jetson 에서 깊이 처리를 돌려 보니 코어 몫이 START 보행과 부딪힌다는 것을 봤다 | 모드 관리자에서 START → AME-2 전환을 잇고 매달기 시험부터 실기 검증 |
-| 저속 걸음 보완을 끝내지 못했다. m20500 은 앞 저장본 m15500 보다 저속에서 아직 더 흔들리고, 느린 옆걸음 +0.1 의 추종 비는 0.460 (PRED · 잡음 켬) 이다 | 지형 학습이 저속 걸음을 흔든다는 것을 다섯 축 평가로 판마다 볼 수 있었다 | 저속 명령 구간을 지형 학습과 함께 지키는 단계를 따로 둔다 |
+| 저속 걸음 보완을 끝내지 못했다. m20900 은 앞 저장본 m15500 보다 저속에서 아직 더 흔들리고, 느린 옆걸음 +0.1 의 추종 비는 0.460 (PRED · 잡음 켬) 이다 | 지형 학습이 저속 걸음을 흔든다는 것을 다섯 축 평가로 판마다 볼 수 있었다 | 저속 명령 구간을 지형 학습과 함께 지키는 단계를 따로 둔다 |
 | 상자 L3 에서 정본이 앞 판보다 나빠졌다 (GT 238 → 175 / 256). 12/04 지형을 더 넣은 두 갈래 (2,000 회) 도 구멍 칸에서 정본보다 나빠 채택하지 않았다 | 지형을 넓히면 이미 되던 칸이 무너질 수 있어 정본과 같은 칸으로 비교해야 했다 | 지형을 넓힐 때 정본 칸 성적을 관문으로 건다 |
-| 실기 계단 내리기에서 m20500 이 m15500 보다 무겁게, 두 뒷다리를 동시에 끌듯 내려온다 (실기 관찰) | 시뮬 성적이 나아진 판이 실기의 특정 동작에서는 나빠질 수 있다 | 계단 내리기 자세를 시뮬 평가 항목에 넣는다 |
+| 실기 계단 내리기에서 m20900 이 m15500 보다 무겁게, 두 뒷다리를 동시에 끌듯 내려온다 (실기 관찰) | 시뮬 성적이 나아진 판이 실기의 특정 동작에서는 나빠질 수 있다 | 계단 내리기 자세를 시뮬 평가 항목에 넣는다 |
 
 ## 정책 묶음 형식
 
@@ -181,10 +181,12 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 | 정책 | 파일 | 쓰는 곳 |
 |---|---|---|
-| START 정본 m20500 (Gamp3s2 m250 raw) | `start-F-Gamp3s2-m250_map_on.onnx` · `start-F-Gamp3s2-m250_map_off.onnx` · `start-m20500-contract.json` · `start-m20500-Gamp3s2-model_250.pt` | 실기 Jetson 실행기와 앱 서버 (8830). ONNX 둘의 sha256 이 8830 서버와 Jetson 실행기 (`ort_policy.cpp`) 에 고정한 값과 같습니다 |
+| START 정본 m20900 (Gamp3s2 m250 raw · 누적 PPO 학습 20,900 회) | `start-F-Gamp3s2-m250_map_on.onnx` · `start-F-Gamp3s2-m250_map_off.onnx` · `start-m20500-contract.json` · `start-m20500-Gamp3s2-model_250.pt` | 실기 Jetson 실행기와 앱 서버 (8830). ONNX 둘의 sha256 이 8830 서버와 Jetson 실행기 (`ort_policy.cpp`) 에 고정한 값과 같습니다 |
 | AME-2 teacher m30001 (X7C) | `ame2-m30001.onnx` · `ame2-m30001-contract.json` · `ame2-m30001-teacher-X7C-model_avg.pt` | 시뮬 전용. 앱 서버 simagent 에 고정한 sha256 과 같습니다 |
 | AME-2 student m20000 · mapper | `ame2-m20000.onnx` · `ame2-m20000_mapper.onnx` · `ame2-m20000-contract.json` · `ame2-m20000-student-model_19999.pt` · `ame2-m20000-mapper_tu_jit.pt` | 실기 Jetson 에 설치 (12/03, 실행기 `ame2_ort.cpp` 고정 sha 와 같음). 실기 보행은 검증 전 |
 | 확인용 | `SHA256SUMS.txt` | 파일 열두 개의 sha256 |
+
+START 파일 두 개의 이름에 든 `m20500` (`start-m20500-contract.json` · `start-m20500-Gamp3s2-model_250.pt`) 은 legacy artifact ID 이며 누적 학습 횟수가 아닙니다. 두 파일은 START m20900 (Gamp3s2 m250 raw · 누적 PPO 학습 20,900 회 = E2b 20,650 회 + 250 회) 의 계약과 체크포인트입니다. 다운로드 링크와 `SHA256SUMS.txt` 를 그대로 쓰도록 파일 이름은 바꾸지 않았습니다.
 
 저장소 안 `release/policies/` 폴더는 11/19 에 묶은 앞 저장본 (`start-m15500` · `ame2-m27001`) 입니다. 정본은 위 Release 이고, 아래 재현 명령은 형식을 보여 주려고 이 옛 묶음으로 돌립니다.
 
