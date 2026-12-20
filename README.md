@@ -9,6 +9,8 @@
 
 <p align="center">Reinforcement-learned terrain locomotion on a real Unitree Go2 X, from Isaac Lab training to an ONNX policy contract on the onboard Jetson.</p>
 
+<p align="center"><b>한국어</b> · <a href="README.en.md">English</a></p>
+
 <p align="center">
   <a href="https://app.foothold-project.dev"><img src="https://img.shields.io/badge/live%20app-app.foothold--project.dev-0e7a6e" alt="Live app"></a>
   <a href="https://foothold-project.vercel.app"><img src="https://img.shields.io/badge/research%20log-foothold--project.vercel.app-161c26" alt="Research log"></a>
