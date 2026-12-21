@@ -12,7 +12,13 @@
 <p align="center"><a href="README.md">한국어</a> · <b>English</b></p>
 
 <p align="center">
-  <a href="https://app.foothold-project.dev"><img src="https://img.shields.io/badge/live%20app-app.foothold--project.dev-0e7a6e" alt="Live app"></a>
+  <b>Hiring demo</b> (no account needed · simulated robots) ·
+  <a href="https://demo.foothold-project.dev"><b>Try it</b></a> ·
+  <a href="https://foothold-project.vercel.app/hiring-demo#/video"><b>Watch the recordings</b></a> (Korean)
+</p>
+
+<p align="center">
+  <a href="https://app.foothold-project.dev"><img src="https://img.shields.io/badge/operations%20app-login%20required-4a5566" alt="Operations app (login required)"></a>
   <a href="https://foothold-project.vercel.app"><img src="https://img.shields.io/badge/research%20log-foothold--project.vercel.app-161c26" alt="Research log"></a>
   <a href="https://foothold-project.vercel.app/deliverables.html"><img src="https://img.shields.io/badge/deliverables-final%20deck%20%C2%B7%20reports-4a5566" alt="Deliverables"></a>
   <img src="https://img.shields.io/badge/robot-Unitree%20Go2%20X-4a5566" alt="Robot">
