@@ -45,10 +45,10 @@ Go2 에게 사람이 주는 명령은 앞뒤 속도 · 옆 속도 · 회전, 세
 
 | 이름 | 포지션 | 맡은 일 |
 |---|---|---|
-| 오흥재 (팀장) | Physical AI Robotics Lead | 팀 총괄 · START 보행 정책 학습 · 실기 Go2 X 통합 |
+| 오흥재 (팀장) | Physical AI Robotics Lead | 팀 총괄 · START 보행 정책 학습 · 실기 Go2 X 통합 · 관제 앱과 LiDAR SLAM 최종 재구현과 통합 |
 | 임석헌 | Robot Learning Engineer | AME-2 사족보행 이식 · 험지 정책 학습 |
-| 오현민 | Robot Operations Engineer | 로봇 관제 · 연결 · 앱 시뮬 통합 시스템 개발 |
-| 이민우 | Autonomous Navigation Engineer | 라이다 기반 자율 주행 (Point-LIO · SLAM · Nav2 · A*) |
+| 오현민 | Robot Operations Engineer | 로봇 관제 · 연결 · 앱 시뮬 통합 시스템 초기 구현 |
+| 이민우 | Autonomous Navigation Engineer | 라이다 기반 자율 주행 초기 구현 (Point-LIO · SLAM) · Nav2 · A* |
 
 팀 구성과 역할은 [팀 구성 문서](https://github.com/foothold-project/foothold-lab/blob/main/deliverables/final/team-roles.md) 에 있습니다.
 
